@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#254e42"/>
+  <text x="14" y="45" font-family="'Avenir Next', Avenir, 'Segoe UI', system-ui, sans-serif" font-size="34" font-weight="700" fill="#f7f9f7">b</text>
+  <path d="M36 30 L49 17 M39 17 H49 V27" fill="none" stroke="#c1e3a2" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

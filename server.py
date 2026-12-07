@@ -51,6 +51,10 @@ def create_app():
     def landing():
         return send_from_directory(app.static_folder, 'landing.html')
 
+    @app.get('/favicon.ico')
+    def favicon():
+        return send_from_directory(app.static_folder, 'favicon.svg', mimetype='image/svg+xml')
+
     @app.get('/<page>')
     def page(page):
         names = {'playground': 'playground.html', 'architecture': 'architecture.html', 'insights': 'insights.html'}
