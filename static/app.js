@@ -62,11 +62,11 @@ function status(type){
 }
 async function run(fn,scroll=true){
   if(busy||!state)return;busy=true;
-  try{await fn();phone();analytics();$('#error').textContent='';if(scroll)$('#screen').scrollTop=0}
+  try{await fn();phone();analytics();$('#error').textContent='';if(scroll)$('#screen').scrollTop=0;window.dispatchEvent(new Event('behaviorlab:updated'))}
   catch(e){$('#error').textContent=e.message;const box=$('#phone-error');if(box)box.textContent=e.message}
   finally{busy=false}
 }
-document.addEventListener('click',e=>{
+($('#playground')||document).addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||!state)return;
   if(b.dataset.go)run(async()=>{page=b.dataset.go;await signal('page_view')});
   if(b.dataset.event)run(async()=>{selected=b.dataset.event;page='detail';await signal('content_view',selected)});

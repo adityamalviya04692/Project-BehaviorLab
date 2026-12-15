@@ -1,1 +1,1054 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Follow every click from a mobile app through event capture, Kafka topics and behavioral insights."><title>Every journey, understood — Behavior Lab</title><link rel="icon" type="image/svg+xml" href="/static/favicon.svg"><link rel="stylesheet" href="/static/site.css"></head><body><header class="site-header"><a class="site-brand" href="/" aria-label="Behavior Lab home"><span class="brand-mark">b↗</span>behavior<span>lab</span></a><nav class="site-nav" aria-label="Main navigation"><a href="/">Overview</a><a href="/playground">Playground</a><a href="/architecture">Architecture</a><a href="/insights">Insights</a></nav><a href="/playground" class="nav-cta">Try it yourself <span>↗</span></a></header><main class="landing-main"><section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="tiny-dot"></span> THE BEHAVIORAL DATA LAB</div><h1>One app.<br>A million different<br><em>journeys.</em></h1><p>Follow a crowd through Northline Events, a fictional Toronto company. See how ticket orders, meeting bookings and entry scans become useful signals for its event team.</p><div class="hero-actions"><a class="button dark" href="/playground">Make your first move <span>↗</span></a><a class="quiet-link" href="/architecture">Follow the architecture →</a></div><div class="hero-proof"><span class="avatar-stack"><i>A</i><i>M</i><i>R</i><i>+</i></span><span>Many people. Different tastes.<br><b>One connected data story.</b></span></div></div><div class="hero-stage" id="swarm-stage"><div class="stage-topline"><span><i class="tiny-dot"></i> A CROWD, IN MOTION</span><button id="pause-swarm" aria-pressed="false">Pause animation Ⅱ</button></div><div class="swarm-composition"><div class="mini-phone"><div class="mini-device"><b>9:41</b><i></i><span>▰</span></div><div class="mini-brand">northline <span>✳</span></div><div id="mini-scene"></div><div class="mini-bottom">⌂ <span>⊙</span><span>▣</span><span>◉</span></div></div><div class="swarm-output"><div class="signal-label"><i class="tiny-dot"></i> EVENT RECEIVED</div><div class="floating-event"><span id="hero-user">visitor_024</span><b id="hero-event">page_view</b><small id="hero-topic">behavior.navigation</small><div class="event-route">capture <span>→</span> topic <span>→</span> insight</div></div><div class="hero-chart"><div><span>INTEREST SIGNALS</span><b id="hero-count">128</b></div><svg viewBox="0 0 240 105" role="img" aria-label="Illustrative interest signal chart"><path class="chart-grid" d="M0 25H240 M0 60H240 M0 95H240"/><path id="swarm-area" d="M0 95 L0 80 L35 68 L70 74 L105 47 L140 56 L175 30 L210 35 L240 14 L240 105 L0 105Z"/><path id="swarm-line" d="M0 80 L35 68 L70 74 L105 47 L140 56 L175 30 L210 35 L240 14"/></svg><div class="chart-legend"><span>Curiosity</span><span>Intent ↗</span></div></div><div class="topic-tags"><span>Tickets <b id="design-count">0</b></span><span>Meetings <b id="travel-count">0</b></span><span>Orders <b id="food-count">0</b></span></div></div></div><div id="cursor-layer" aria-hidden="true"></div><div class="stage-caption"><span>Illustrative traffic · not a live user count</span><span>01 — THE BIG PICTURE</span></div></div></section><section class="flow-strip"><span>THE JOURNEY OF A CLICK</span><div><b>01</b> Interact <i>→</i><b>02</b> Capture <i>→</i><b>03</b> Route <i>→</i><b>04</b> Understand</div><a href="/architecture">See inside ↗</a></section><section class="scale-section"><div><div class="eyebrow">FROM ONE VISITOR TO A CROWD</div><h2>Same app.<br>Entirely different signals.</h2><p>A guest buys gala tickets. A corporate planner books a consultation. An organizer checks attendance and merchandise sales. Each journey leaves different evidence.</p><button class="button dark" id="load-audience">Run a 60-visitor sample ↗</button><p class="helper" id="seed-status">Creates a bounded, synthetic dataset in your workspace.</p></div><div class="cohort-preview"><div class="panel-heading"><h3>A glimpse of the audience</h3><span class="badge">ILLUSTRATION</span></div><div class="cohort-row"><span class="visitor-avatar">01</span><div><b>The conference buyer</b><small>Opens a summit → buys two passes</small></div><span class="tag">Conference</span></div><div class="cohort-row"><span class="visitor-avatar">02</span><div><b>The corporate planner</b><small>Reviews a venue → books a meeting</small></div><span class="tag">Meeting</span></div><div class="cohort-row"><span class="visitor-avatar">03</span><div><b>The returning guest</b><small>Checks in → orders a Northline tote</small></div><span class="tag">Shop</span></div><div class="cohort-note">Interest is a signal, not an identity. Every score has a traceable source.</div></div></section><section class="closing-cta"><div class="eyebrow">NOW MAKE IT PERSONAL</div><h2>Don’t just watch the data.<br>Be the data.</h2><a class="button light" href="/playground">Step into the playground ↗</a></section></main><footer class="site-footer"><a class="site-brand" href="/">behavior<span>lab</span></a><span>Small signals. A bigger picture.</span><div><span id="runtime-status">Connecting to pipeline…</span><span class="footer-note">Anonymous demo · your workspace only</span></div></footer><div id="toast" role="status" aria-live="polite"></div><script type="module" src="/static/landing.js"></script></body></html>
+<!doctype html>
+<html lang="en" class="h-full antialiased">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Follow every click from a mobile app through event capture, Kafka topics and behavioral insights.">
+  <title>Behavior Lab</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 32'%3E%3Cstyle%3Epath%7Bstroke:%2306141b%7D@media(prefers-color-scheme:dark)%7Bpath%7Bstroke:%23fafaf8%7D%7D%3C/style%3E%3Cpath d='M5 4v23M5 17.5a6.2 6.2 0 1 1 0 1.2' fill='none' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M19 25L31 7M23.5 7H31v7.5' fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: light)" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 32'%3E%3Cpath d='M5 4v23M5 17.5a6.2 6.2 0 1 1 0 1.2' fill='none' stroke='%2306141b' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M19 25L31 7M23.5 7H31v7.5' fill='none' stroke='%2306141b' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: dark)" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 32'%3E%3Cpath d='M5 4v23M5 17.5a6.2 6.2 0 1 1 0 1.2' fill='none' stroke='%23fafaf8' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M19 25L31 7M23.5 7H31v7.5' fill='none' stroke='%23fafaf8' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/fonts.css">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/site.css?v=20261215m">
+</head>
+<body class="tribe-body landing-page is-preloading">
+  <!-- Startup Preloader -->
+  <div id="bl-preloader" class="bl-preloader" role="status" aria-live="polite" aria-label="Loading Behavior Lab">
+    <div class="bl-preloader-bg" aria-hidden="true">
+      <span class="bl-preloader-glow"></span>
+      <svg class="bl-preloader-orbit" viewBox="0 0 320 320">
+        <circle class="orbit-outer" cx="160" cy="160" r="142" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 6"/>
+        <circle class="orbit-inner" cx="160" cy="160" r="104" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.35"/>
+        <circle class="orbit-dot" cx="160" cy="18" r="3.5" fill="#0a99c3"/>
+      </svg>
+    </div>
+    <div class="bl-preloader-core">
+      <div class="bl-preloader-mark" aria-hidden="true">
+        <svg viewBox="0 0 42 32" width="54" height="42">
+          <path class="pl-path pl-stem" d="M6 4.5v22" fill="none" stroke="#06141b" stroke-width="2.6" stroke-linecap="round"></path>
+          <path class="pl-path pl-bowl" d="M6 16.8a5.8 5.8 0 1 1 0 3.2" fill="none" stroke="#06141b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path class="pl-path pl-arrow" d="M21 25.5L35.5 6.5" fill="none" stroke="#0a99c3" stroke-width="2.4" stroke-linecap="round"></path>
+          <path class="pl-path pl-head" d="M28.2 6.5h7.3v7.3" fill="none" stroke="#0a99c3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </div>
+      <div class="bl-preloader-brand">
+        <span class="word-dark">BEHAVIOR</span><span class="word-muted">LAB</span>
+      </div>
+      <p class="serif-display bl-preloader-tagline">From a single tap to explainable insight.</p>
+      <div class="bl-preloader-meter">
+        <div class="bl-preloader-track">
+          <div id="bl-preloader-fill" class="bl-preloader-fill"></div>
+        </div>
+        <div class="bl-preloader-meta">
+          <span id="bl-preloader-stage">01 · INITIALIZING OUTBOX</span>
+          <span id="bl-preloader-pct">00%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- Minimal Fixed Header (Morphing Wordmark + Authentic b↗ Behavior Lab Mark) -->
+  <header class="tribe-header">
+    <div class="tribe-container tribe-header-inner">
+      <a class="tribe-wordmark" href="#home" aria-label="Behavior Lab top">
+        <span class="word-dark">BEHAVIOR</span><span class="word-muted">LAB</span>
+      </a>
+      <a class="tribe-center-mark" href="#home" aria-label="Behavior Lab — scroll to top">
+        <span class="center-wordmark" aria-hidden="true"><span class="word-dark">BEHAVIOR</span><span class="word-muted">LAB</span></span>
+        <svg class="bl-logo-svg" viewBox="0 0 42 32" width="34" height="26" aria-hidden="true">
+          <path class="bl-logo-stem" d="M6 4.5v22" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"></path>
+          <path class="bl-logo-bowl" d="M6 16.8a5.8 5.8 0 1 1 0 3.2" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path class="bl-logo-arrow" d="M21 25.5L35.5 6.5" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round"></path>
+          <path class="bl-logo-head" d="M28.2 6.5h7.3v7.3" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </a>
+      <nav class="tribe-header-links" aria-label="Section shortcuts">
+        <a href="#playground">Playground</a>
+        <a href="#architecture">Pipeline</a>
+        <a href="#insights">Insights</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Global Fixed Orbital Scroll Canvas (Rendered BEHIND main content) -->
+  <div class="orbital-canvas-wrap" aria-hidden="true">
+    <canvas id="orbital-canvas"></canvas>
+  </div>
+
+  <!-- Interactive 3D Helical Wave Ribbon (Hero Backdrop — Reverse-Engineered from WeaveOS) -->
+  <div class="weave-ribbon-wrap" id="weave-ribbon-wrap" aria-hidden="true">
+    <canvas id="weave-ribbon-canvas"></canvas>
+    <div class="weave-hover-halo" id="weave-hover-halo"></div>
+  </div>
+
+  <!-- Hero Bottom Fixed Overlay (Scroll Button) -->
+  <div class="hero-fixed-bottom">
+    <div class="hero-bottom-bar tribe-container">
+      <button id="hero-scroll-btn" type="button" class="scroll-down-btn" aria-label="Scroll down">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <circle cx="3" cy="5.5" r="1.3"></circle>
+          <circle cx="8" cy="10.5" r="1.3"></circle>
+          <circle cx="13" cy="5.5" r="1.3"></circle>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Section 2 Fixed Overlay (Visible during #what-we-do) -->
+  <div class="what-we-do-overlay" aria-hidden="false">
+    <div class="what-we-do-center tribe-container">
+      <h2 class="serif-display what-we-do-heading" data-split-reveal>We capture. We route. We explain every click until it’s an insight.</h2>
+    </div>
+    <div class="what-we-do-cta-bar">
+      <a href="#playground" class="tribe-cta tribe-cta-dark">Step into the playground</a>
+    </div>
+  </div>
+
+  <main class="tribe-main tribe-container">
+
+    <!-- SECTION 1: HERO (100vh — Centered Narrative + Formation Logo + Right Looping Telemetry Motion) -->
+    <section id="home" class="section-hero">
+      <div class="hero-ambient-badges" aria-hidden="true">
+        <span class="ambient-chip chip-3"><i></i>EXPLAINABLE PROFILES</span>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-center-stage">
+          <h1 class="serif-display hero-headline" data-split-reveal data-split-immediate data-text="See what happens&#10;the moment a user taps—&#10;all the way to insight.">See what happens<br>the moment a user taps—<br>all the way to insight.</h1>
+
+          <p class="hero-purpose-copy">
+            Behavior Lab is a live clickstream sandbox. Interact with the Northline Events app and watch every tap get captured in SQLite, streamed through Kafka topics, and scored into an explainable interest profile in real time.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#playground" class="tribe-cta tribe-cta-dark">Try the live playground</a>
+            <a href="#architecture" class="tribe-cta tribe-cta-outline-dark">Inspect the pipeline</a>
+          </div>
+        </div>
+
+        <aside class="hero-motion-panel" aria-label="Looping behavioral signal animation">
+          <canvas id="hero-telemetry-canvas" width="640" height="470"></canvas>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 2: VALUE PROPOSITION (Scroll Stage) -->
+    <section id="what-we-do" class="section-what-we-do" aria-label="Pipeline thesis">
+      <span class="sr-only">We capture. We route. We explain every click until it’s an insight.</span>
+    </section>
+
+    <!-- SECTION 3: OPERATING MODEL (Sticky Left + 3 Stacking Cards ABOVE Background Dots) -->
+    <section id="model" class="section-model">
+      <div class="model-left">
+        <div class="model-left-sticky">
+          <h2 class="serif-display section-heading" data-split-reveal>Same app.<br>Entirely different<br>signals.</h2>
+          <p class="section-copy">Follow a crowd through Northline Events, a fictional Toronto company. A guest buys gala tickets, a planner books a consultation, and an organizer checks sales—every signal leaves inspectable evidence.</p>
+          <div class="model-actions">
+            <button id="load-audience" type="button" class="tribe-cta tribe-cta-dark">Run a 60-visitor sample</button>
+            <p class="helper-caption" id="seed-status">Creates a bounded, synthetic dataset in your anonymous workspace.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="model-right">
+        <div class="model-card-wrap">
+          <article class="model-card card-teal" data-reveal data-tilt>
+            <div class="model-card-top">
+              <canvas class="lissajous-canvas" data-variant="0" data-color="#ffffff" width="176" height="176" role="img" aria-label="Capture phase dot-matrix pattern"></canvas>
+              <div class="card-mini-vis" aria-hidden="true">
+                <span class="mini-vis-label">ATOMIC WRITE</span>
+                <div class="mini-json-pill"><code>POST /api/events</code><i class="pulse-dot-light"></i></div>
+                <div class="mini-pair-row"><span>events</span><em>+</em><span>outbox</span></div>
+              </div>
+            </div>
+            <div class="model-card-body">
+              <span class="card-kicker">01 — CAPTURE</span>
+              <h3 class="serif-display">Capture</h3>
+              <p>Every click in Northline Events sends a validated JSON event. Flask assigns an anonymous visitor ID and writes the event and transactional outbox row atomically.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="model-card-wrap">
+          <article class="model-card card-brown" data-reveal data-tilt>
+            <div class="model-card-top">
+              <canvas class="lissajous-canvas" data-variant="1" data-color="#ffffff" width="176" height="176" role="img" aria-label="Route phase dot-matrix pattern"></canvas>
+              <div class="card-mini-vis" aria-hidden="true">
+                <span class="mini-vis-label">PARTITION KEY · USER_ID</span>
+                <div class="mini-lanes">
+                  <div><span>P0</span><i></i></div>
+                  <div><span>P1</span><i></i></div>
+                  <div><span>P2</span><i></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="model-card-body">
+              <span class="card-kicker">02 — ROUTE</span>
+              <h3 class="serif-display">Route</h3>
+              <p>Trusted catalog metadata routes signals across nine Kafka topics—keyed by visitor ID across partitions—so order within each topic stays deterministic.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="model-card-wrap">
+          <article class="model-card card-orange" data-reveal data-tilt>
+            <div class="model-card-top">
+              <canvas class="lissajous-canvas" data-variant="2" data-color="#ffffff" width="176" height="176" role="img" aria-label="Understand phase dot-matrix pattern"></canvas>
+              <div class="card-mini-vis mini-vis-dark" aria-hidden="true">
+                <span class="mini-vis-label">MEDALLION SCORING</span>
+                <div class="mini-medallion-stack">
+                  <span>B · RAW</span>
+                  <span>S · +8 PTS</span>
+                  <span>G · PROFILE</span>
+                </div>
+              </div>
+            </div>
+            <div class="model-card-body">
+              <span class="card-kicker">03 — UNDERSTAND</span>
+              <h3 class="serif-display">Understand</h3>
+              <p>Bronze retains raw payloads, silver computes transparent point weights (+1 view, +4 bookmark, +8 ticket), and gold materializes explainable visitor profiles.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FULL-LENGTH 3D APP WALKTHROUGH & CORE STACK -->
+    <section id="partners" class="section-partners">
+      <div class="partners-left">
+        <div class="hero-stage" id="swarm-stage">
+          <div class="swarm-composition">
+            <div class="demo-phone-3d" id="demo-phone-3d">
+              <div class="mini-device"><b>9:41</b><i></i><span>▰ ▰</span></div>
+              <div class="mini-brand">northline <span>✳</span></div>
+              <div id="mini-scene" class="demo-phone-screen"></div>
+              <nav class="demo-phone-nav" id="demo-phone-nav" aria-label="Demo phone tabs">
+                <button type="button" data-demo-tab="events" class="active"><i>⌂</i><span>Events</span></button>
+                <button type="button" data-demo-tab="shop"><i>◇</i><span>Shop</span></button>
+                <button type="button" data-demo-tab="tickets"><i>▣</i><span>Tickets</span></button>
+                <button type="button" data-demo-tab="workspace"><i>◉</i><span>Workspace</span></button>
+              </nav>
+              <div class="demo-home-bar"></div>
+            </div>
+
+            <div class="swarm-signal-beam" aria-hidden="true"><span></span></div>
+
+            <div class="swarm-output">
+              <div class="reg-stepper" id="reg-stepper" aria-label="Signal registration steps">
+                <span data-reg="0">01 CAPTURED</span>
+                <span data-reg="1">02 ROUTED</span>
+                <span data-reg="2">03 SCORED</span>
+              </div>
+              <div class="floating-event" id="floating-event-card">
+                <div class="floating-event-top">
+                  <span id="hero-user">visitor_024</span>
+                  <em id="hero-pts" class="pts-pill">+1 PTS</em>
+                </div>
+                <b id="hero-event">content_view</b>
+                <small id="hero-topic">behavior.conferences</small>
+                <div class="event-route">app tap <span>→</span> outbox <span>→</span> kafka <span>→</span> graph</div>
+              </div>
+              <div class="hero-chart">
+                <div class="hero-chart-head">
+                  <div><span>INTEREST SIGNALS</span><b id="hero-count">128</b></div>
+                  <span class="chart-delta" id="chart-delta">+1 live</span>
+                </div>
+                <svg viewBox="0 0 240 105" role="img" aria-label="Live updating interest signal chart">
+                  <path class="chart-grid" d="M0 25H240 M0 60H240 M0 95H240"/>
+                  <path id="swarm-area" d="M0 95 L0 80 L35 68 L70 74 L105 47 L140 56 L175 30 L210 35 L240 14 L240 105 L0 105Z"/>
+                  <path id="swarm-line" d="M0 80 L35 68 L70 74 L105 47 L140 56 L175 30 L210 35 L240 14"/>
+                  <circle id="swarm-dot" cx="240" cy="14" r="4.5" fill="#65d9ee"/>
+                </svg>
+                <div class="chart-legend"><span>Curiosity</span><span>Registered Intent ↗</span></div>
+              </div>
+              <div class="demo-signal-feed" id="demo-signal-feed" aria-label="Recent registered signals"></div>
+              <div class="topic-tags">
+                <span>Tickets <b id="design-count">0</b></span>
+                <span>Meetings <b id="travel-count">0</b></span>
+                <span>Orders <b id="food-count">0</b></span>
+                <span>Check-ins <b id="checkin-count">0</b></span>
+              </div>
+            </div>
+          </div>
+          <div id="cursor-layer" aria-hidden="true">
+            <div id="demo-tap-ripple" class="demo-tap-ripple"></div>
+            <div id="demo-signal-packet" class="demo-signal-packet">+1</div>
+            <div id="demo-hand-cursor" class="demo-hand-cursor">
+              <svg viewBox="0 0 32 36" width="28" height="32">
+                <path d="M12 2.5c-1.4 0-2.5 1.1-2.5 2.5v13.2l-2.6-2.2a2.4 2.4 0 0 0-3.4.3 2.4 2.4 0 0 0 .2 3.3l7.3 8.1c1.4 1.6 3.5 2.5 5.6 2.5h5.2c3.9 0 7-3.1 7-7v-7.5c0-1.4-1.1-2.5-2.5-2.5-.5 0-1 .2-1.4.5-.3-1.1-1.3-1.9-2.5-1.9-.6 0-1.1.2-1.6.5-.4-1.1-1.4-1.8-2.6-1.8-.6 0-1.2.2-1.7.6V5c0-1.4-1.1-2.5-2.5-2.5z" fill="#ffffff" stroke="#06141b" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="partners-right">
+        <div class="partners-inner">
+          <div class="partners-copy">
+            <p class="eyebrow-caption">CORE ARCHITECTURE</p>
+            <h2 class="serif-display section-heading" data-split-reveal>Four primitives behind every signal.</h2>
+            <p class="section-copy">Watch a real journey unfold across every tab of the Northline Events app—browsing summits, buying passes, checking in, ordering merch, and booking consultations. Each click is validated by Flask, saved atomically to SQLite’s transactional outbox, routed across nine Kafka topics, and scored by our Python worker into the live graph on the left.</p>
+          </div>
+          <div class="stack-tile-grid">
+            <a href="#architecture" class="stack-tile" data-tilt aria-label="Flask Capture API">
+              <span class="masked-logo" style="--mask-url:url('/static/flask-mark.svg')"></span>
+              <div class="stack-tile-text">
+                <span class="tile-caption">Flask API</span>
+                <small>Validates JSON &amp; cookies</small>
+              </div>
+            </a>
+            <a href="#architecture" class="stack-tile" data-tilt aria-label="SQLite Outbox">
+              <span class="masked-logo" style="--mask-url:url('/static/sqlite-mark.svg')"></span>
+              <div class="stack-tile-text">
+                <span class="tile-caption">SQLite + Outbox</span>
+                <small>Atomic event &amp; delivery row</small>
+              </div>
+            </a>
+            <a href="#architecture" class="stack-tile" data-tilt aria-label="Apache Kafka Topics">
+              <span class="masked-logo" style="--mask-url:url('/static/apachekafka-mark.svg')"></span>
+              <div class="stack-tile-text">
+                <span class="tile-caption">Apache Kafka</span>
+                <small>9 topics · 3 partitions each</small>
+              </div>
+            </a>
+            <a href="#architecture" class="stack-tile" data-tilt aria-label="Python Materializer">
+              <span class="masked-logo" style="--mask-url:url('/static/python-mark.svg')"></span>
+              <div class="stack-tile-text">
+                <span class="tile-caption">Python Worker</span>
+                <small>Bronze → Silver → Gold</small>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: AUDIENCE JOURNEYS (3 Detailed Animated Editorial Cards) -->
+    <section id="articles" class="section-articles">
+      <div class="section-header-row">
+        <div>
+          <p class="eyebrow-caption">A GLIMPSE OF THE AUDIENCE</p>
+          <h2 class="serif-display section-heading" data-split-reveal>Three journeys through Northline.</h2>
+        </div>
+        <a href="#insights" class="text-chevron-link">
+          <span>Explore all insights</span>
+          <svg class="tribe-chevron-sm" viewBox="0 0 20 33" aria-hidden="true"><circle cx="4" cy="4.5" r="2"/><circle cx="10" cy="10.5" r="2"/><circle cx="16" cy="16.5" r="2"/><circle cx="10" cy="22.5" r="2"/><circle cx="4" cy="28.5" r="2"/></svg>
+        </a>
+      </div>
+
+      <div class="articles-grid">
+        <!-- Journey 1: Conference Buyer -->
+        <a href="#playground" class="editorial-card group" data-reveal data-tilt>
+          <div class="card-media-wrap">
+            <div class="card-media-inner card-art-sky">
+              <svg viewBox="0 0 360 240" aria-hidden="true">
+                <defs>
+                  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#e5f8fc"/>
+                    <stop offset="100%" stop-color="#cbeff7"/>
+                  </linearGradient>
+                </defs>
+                <rect width="360" height="240" fill="url(#g1)"/>
+                <!-- Event Card UI -->
+                <rect x="24" y="34" width="148" height="172" rx="12" fill="#ffffff" stroke="#06141b" stroke-opacity="0.12"/>
+                <rect x="34" y="44" width="128" height="62" rx="8" fill="#06141b"/>
+                <text x="44" y="64" fill="#65d9ee" font-size="8" font-family="IBM Plex Mono, monospace">NORTH SUMMIT</text>
+                <text x="44" y="84" fill="#ffffff" font-size="13" font-family="Newsreader, Georgia, serif">Toronto · Dec 8</text>
+                <text x="44" y="98" fill="#c3d0d8" font-size="8" font-family="IBM Plex Mono, monospace">CAD 149 / PASS</text>
+                <rect x="34" y="118" width="84" height="8" rx="4" fill="#ebebe2"/>
+                <rect x="34" y="132" width="112" height="7" rx="3.5" fill="#f4f4f2"/>
+                <!-- Animated Buy Button -->
+                <rect class="j1-btn" x="34" y="156" width="128" height="34" rx="7" fill="#0a99c3"/>
+                <text x="98" y="177" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="600" font-family="IBM Plex Mono, monospace">BUY 2 PASSES</text>
+                <!-- Animated Tap Ripple -->
+                <circle class="j1-ripple" cx="122" cy="173" r="6" fill="none" stroke="#ffffff" stroke-width="2"/>
+                <!-- Flowing Connector Path -->
+                <path d="M172 120 C200 120, 198 86, 224 86" fill="none" stroke="#0a99c3" stroke-width="1.6" stroke-dasharray="4 4"/>
+                <circle class="j1-packet" r="4" fill="#2563eb">
+                  <animateMotion dur="2.6s" repeatCount="indefinite" path="M172 120 C200 120, 198 86, 224 86"/>
+                </circle>
+                <!-- Two Spawned Ticket Passes -->
+                <g class="j1-ticket-a">
+                  <rect x="224" y="44" width="112" height="58" rx="8" fill="#06141b"/>
+                  <text x="236" y="64" fill="#65d9ee" font-size="8" font-family="IBM Plex Mono, monospace">PASS #01 · READY</text>
+                  <text x="236" y="82" fill="#ffffff" font-size="11" font-family="IBM Plex Mono, monospace">NL-SUMMIT-01</text>
+                  <line x1="236" y1="91" x2="324" y2="91" stroke="#65d9ee" stroke-opacity="0.35" stroke-dasharray="3 3"/>
+                </g>
+                <g class="j1-ticket-b">
+                  <rect x="224" y="110" width="112" height="58" rx="8" fill="#ffffff" stroke="#0a99c3" stroke-width="1.4"/>
+                  <text x="236" y="130" fill="#0a99c3" font-size="8" font-family="IBM Plex Mono, monospace">PASS #02 · READY</text>
+                  <text x="236" y="148" fill="#06141b" font-size="11" font-family="IBM Plex Mono, monospace">NL-SUMMIT-02</text>
+                  <line x1="236" y1="157" x2="324" y2="157" stroke="#06141b" stroke-opacity="0.16" stroke-dasharray="3 3"/>
+                </g>
+                <!-- Score Pill -->
+                <g class="j1-badge">
+                  <rect x="224" y="178" width="112" height="28" rx="14" fill="#0a99c3"/>
+                  <text x="280" y="196" text-anchor="middle" fill="#ffffff" font-size="9" font-family="IBM Plex Mono, monospace">+8 · COMMERCE</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="card-body">
+            <span class="card-pill">CONFERENCE BUYER</span>
+            <h3 class="serif-display">Opens North Summit, buys two passes</h3>
+            <p>First view +1, ticket order +8 routed to business.commerce, digital passes ready for check-in.</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-meta">PLAYGROUND · TICKET FLOW</span>
+            <span class="card-arrow-btn" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <!-- Journey 2: Corporate Planner -->
+        <a href="#architecture" class="editorial-card group" data-reveal data-tilt style="--reveal-delay:90ms">
+          <div class="card-media-wrap">
+            <div class="card-media-inner card-art-warm">
+              <svg viewBox="0 0 360 240" aria-hidden="true">
+                <defs>
+                  <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#eef4ff"/>
+                    <stop offset="100%" stop-color="#dbeafe"/>
+                  </linearGradient>
+                </defs>
+                <rect width="360" height="240" fill="url(#g2)"/>
+                <!-- Venue Brief Card -->
+                <rect x="24" y="34" width="144" height="172" rx="12" fill="#ffffff" stroke="#0d4e6e" stroke-opacity="0.22"/>
+                <text x="36" y="56" fill="#0d4e6e" font-size="8.5" font-family="IBM Plex Mono, monospace">EVENT BRIEF · +2</text>
+                <text x="36" y="75" fill="#06141b" font-size="13" font-family="Newsreader, Georgia, serif">Harbour Hall</text>
+                <rect x="36" y="88" width="118" height="22" rx="5" fill="#fafaf8" stroke="#ebebe2"/>
+                <text x="44" y="102" fill="#5a666d" font-size="8" font-family="IBM Plex Mono, monospace">120 GUESTS · AV</text>
+                <!-- Mini Calendar Slots -->
+                <text x="36" y="128" fill="#8a8276" font-size="8" font-family="IBM Plex Mono, monospace">CONSULTATION SLOT</text>
+                <rect x="36" y="136" width="56" height="24" rx="5" fill="#f4f4f2"/>
+                <text x="64" y="151" text-anchor="middle" fill="#8a8276" font-size="8" font-family="IBM Plex Mono, monospace">DEC 1</text>
+                <rect class="j2-slot" x="98" y="136" width="56" height="24" rx="5" fill="#0d4e6e"/>
+                <text x="126" y="151" text-anchor="middle" fill="#ffffff" font-size="8" font-family="IBM Plex Mono, monospace">10:00 ET</text>
+                <rect x="36" y="168" width="118" height="26" rx="6" fill="#06141b"/>
+                <text x="95" y="185" text-anchor="middle" fill="#65d9ee" font-size="8.5" font-family="IBM Plex Mono, monospace">PROPOSAL SENT ✓</text>
+                <!-- Animated Signal Arc -->
+                <path d="M168 148 C196 148, 196 92, 224 92" fill="none" stroke="#0d4e6e" stroke-width="1.6" stroke-dasharray="4 4"/>
+                <circle r="4" fill="#0d4e6e">
+                  <animateMotion dur="2.8s" repeatCount="indefinite" path="M168 148 C196 148, 196 92, 224 92"/>
+                </circle>
+                <!-- Right Event Timeline -->
+                <g class="j2-step-1">
+                  <rect x="224" y="42" width="112" height="42" rx="8" fill="#ffffff" stroke="#0d4e6e" stroke-opacity="0.3"/>
+                  <text x="234" y="60" fill="#0d4e6e" font-size="8" font-family="IBM Plex Mono, monospace">BRIEF SAVED</text>
+                  <text x="234" y="74" fill="#06141b" font-size="9" font-family="IBM Plex Mono, monospace">planning · +2</text>
+                </g>
+                <g class="j2-step-2">
+                  <rect x="224" y="94" width="112" height="42" rx="8" fill="#ffffff" stroke="#2563eb" stroke-opacity="0.45"/>
+                  <text x="234" y="112" fill="#2563eb" font-size="8" font-family="IBM Plex Mono, monospace">MEETING BOOKED</text>
+                  <text x="234" y="126" fill="#06141b" font-size="9" font-family="IBM Plex Mono, monospace">meetings · +6</text>
+                </g>
+                <g class="j2-step-3">
+                  <rect x="224" y="146" width="112" height="52" rx="8" fill="#06141b"/>
+                  <text x="234" y="166" fill="#65d9ee" font-size="8" font-family="IBM Plex Mono, monospace">PROPOSAL REQ</text>
+                  <text x="234" y="184" fill="#ffffff" font-size="11" font-family="IBM Plex Mono, monospace">+10 HIGH INTENT</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="card-body">
+            <span class="card-pill">CORPORATE PLANNER</span>
+            <h3 class="serif-display">Reviews a venue, books a consultation</h3>
+            <p>Saves an event brief (+2), schedules a 30-min consultation (+6), and requests a demo proposal (+10).</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-meta">ARCHITECTURE · OUTBOX + KAFKA</span>
+            <span class="card-arrow-btn" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <!-- Journey 3: Returning Guest -->
+        <a href="#insights" class="editorial-card group card-desktop-3rd" data-reveal data-tilt style="--reveal-delay:180ms">
+          <div class="card-media-wrap">
+            <div class="card-media-inner card-art-stone">
+              <svg viewBox="0 0 360 240" aria-hidden="true">
+                <defs>
+                  <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f2f3ee"/>
+                    <stop offset="100%" stop-color="#dfe6e9"/>
+                  </linearGradient>
+                </defs>
+                <rect width="360" height="240" fill="url(#g3)"/>
+                <!-- QR Check-In Pass -->
+                <rect x="24" y="34" width="136" height="172" rx="12" fill="#06141b"/>
+                <text x="38" y="56" fill="#65d9ee" font-size="8" font-family="IBM Plex Mono, monospace">ENTRY SCAN</text>
+                <!-- Stylized QR Grid -->
+                <g fill="#fafaf8" opacity="0.9">
+                  <rect x="44" y="68" width="22" height="22" rx="3"/>
+                  <rect x="74" y="68" width="14" height="14" rx="2"/>
+                  <rect x="96" y="68" width="22" height="22" rx="3"/>
+                  <rect x="44" y="98" width="14" height="14" rx="2"/>
+                  <rect x="66" y="94" width="24" height="24" rx="3"/>
+                  <rect x="98" y="98" width="20" height="14" rx="2"/>
+                  <rect x="44" y="122" width="22" height="22" rx="3"/>
+                  <rect x="76" y="126" width="16" height="18" rx="2"/>
+                  <rect x="100" y="122" width="18" height="22" rx="3"/>
+                </g>
+                <!-- Animated Scanner Laser Beam -->
+                <line class="j3-laser" x1="36" y1="74" x2="148" y2="74" stroke="#65d9ee" stroke-width="2.5" stroke-linecap="round"/>
+                <rect x="38" y="164" width="108" height="26" rx="6" fill="#0a99c3"/>
+                <text x="92" y="181" text-anchor="middle" fill="#ffffff" font-size="8.5" font-family="IBM Plex Mono, monospace">CHECKED IN ✓</text>
+                <!-- Connector -->
+                <path d="M160 120 L214 120" fill="none" stroke="#06141b" stroke-opacity="0.3" stroke-width="1.6" stroke-dasharray="4 4"/>
+                <circle r="4" fill="#0a99c3">
+                  <animateMotion dur="2.4s" repeatCount="indefinite" path="M160 120 L214 120"/>
+                </circle>
+                <!-- Northline Tote Merch Card -->
+                <g class="j3-tote">
+                  <rect x="214" y="40" width="122" height="122" rx="12" fill="#ffffff" stroke="#06141b" stroke-opacity="0.12"/>
+                  <!-- Tote Icon -->
+                  <path d="M258 76 v-8 a17 17 0 0 1 34 0 v8" fill="none" stroke="#06141b" stroke-width="2.4" stroke-linecap="round"/>
+                  <rect x="248" y="76" width="54" height="48" rx="6" fill="#ebebe2" stroke="#06141b" stroke-width="2"/>
+                  <text x="275" y="105" text-anchor="middle" fill="#0a99c3" font-size="11" font-family="Newsreader, Georgia, serif">NL</text>
+                  <text x="275" y="142" text-anchor="middle" fill="#06141b" font-size="9.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Northline Tote</text>
+                  <text x="275" y="155" text-anchor="middle" fill="#8a8276" font-size="8.5" font-family="IBM Plex Mono, monospace">CAD 32 · PICKUP</text>
+                </g>
+                <rect x="214" y="174" width="122" height="30" rx="8" fill="#2563eb"/>
+                <text x="275" y="193" text-anchor="middle" fill="#ffffff" font-size="9" font-family="IBM Plex Mono, monospace">+6 · MERCH ORDER</text>
+              </svg>
+            </div>
+          </div>
+          <div class="card-body">
+            <span class="card-pill">RETURNING GUEST</span>
+            <h3 class="serif-display">Checks in, orders a Northline tote</h3>
+            <p>Entry scan recorded under business.attendance, merchandise order surfaced in organizer insights.</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-meta">INSIGHTS · COHORT EVIDENCE</span>
+            <span class="card-arrow-btn" aria-hidden="true">→</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 6: TOPIC TOPOLOGY GRID (6 Animated Motion Tiles) -->
+    <section id="newsroom" class="section-newsroom">
+      <div class="section-header-row">
+        <div>
+          <p class="eyebrow-caption">PIPELINE TOPOLOGY</p>
+          <h2 class="serif-display section-heading" data-split-reveal>Every signal routed to its dedicated topic.</h2>
+        </div>
+        <a href="#architecture" class="text-chevron-link">
+          <span>Inspect all 9 topics</span>
+          <svg class="tribe-chevron-sm" viewBox="0 0 20 33" aria-hidden="true"><circle cx="4" cy="4.5" r="2"/><circle cx="10" cy="10.5" r="2"/><circle cx="16" cy="16.5" r="2"/><circle cx="10" cy="22.5" r="2"/><circle cx="4" cy="28.5" r="2"/></svg>
+        </a>
+      </div>
+
+      <div class="newsroom-grid">
+        <a href="#architecture" class="topic-tile" data-reveal data-tilt style="--reveal-delay:0ms">
+          <div class="topic-tile-visual" aria-hidden="true">
+            <svg viewBox="0 0 48 36"><rect x="6" y="8" width="36" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="wave-line" d="M12 22 L19 14 L26 20 L36 12" fill="none" stroke="#0a99c3" stroke-width="1.8" stroke-linecap="round"/><circle class="topic-pulse" cx="36" cy="12" r="2.5" fill="#2563eb"/></svg>
+          </div>
+          <span class="topic-tile-code">01 · P0–P2</span>
+          <strong>behavior.<wbr>conferences</strong>
+          <span class="topic-flow-bar"><i></i></span>
+        </a>
+        <a href="#architecture" class="topic-tile" data-reveal data-tilt style="--reveal-delay:70ms">
+          <div class="topic-tile-visual" aria-hidden="true">
+            <svg viewBox="0 0 48 36"><polygon points="24,5 28,15 39,15 30,21 33,31 24,25 15,31 18,21 9,15 20,15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle class="topic-pulse" cx="24" cy="18" r="3" fill="#0a99c3"/></svg>
+          </div>
+          <span class="topic-tile-code">02 · P0–P2</span>
+          <strong>behavior.<wbr>shows</strong>
+          <span class="topic-flow-bar"><i></i></span>
+        </a>
+        <a href="#architecture" class="topic-tile" data-reveal data-tilt style="--reveal-delay:140ms">
+          <div class="topic-tile-visual" aria-hidden="true">
+            <svg viewBox="0 0 48 36"><circle cx="14" cy="18" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="34" cy="11" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="34" cy="25" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M18 16.5 L30 12.5 M18 19.5 L30 23.5" stroke="#0a99c3" stroke-width="1.6"/><circle class="topic-pulse" cx="24" cy="14.5" r="2" fill="#2563eb"/></svg>
+          </div>
+          <span class="topic-tile-code">03 · P0–P2</span>
+          <strong>behavior.<wbr>networking</strong>
+          <span class="topic-flow-bar"><i></i></span>
+        </a>
+        <a href="#architecture" class="topic-tile" data-reveal data-tilt style="--reveal-delay:210ms">
+          <div class="topic-tile-visual" aria-hidden="true">
+            <svg viewBox="0 0 48 36"><rect x="10" y="7" width="28" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 14h16 M16 19h11 M16 24h8" stroke="#0a99c3" stroke-width="1.6" stroke-linecap="round"/><circle class="topic-pulse" cx="31" cy="24" r="2.2" fill="#0d4e6e"/></svg>
+          </div>
+          <span class="topic-tile-code">04 · P0–P2</span>
+          <strong>behavior.<wbr>workshops</strong>
+          <span class="topic-flow-bar"><i></i></span>
+        </a>
+        <a href="#architecture" class="topic-tile" data-reveal data-tilt style="--reveal-delay:280ms">
+          <div class="topic-tile-visual" aria-hidden="true">
+            <svg viewBox="0 0 48 36"><rect x="11" y="10" width="26" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="11" y1="16" x2="37" y2="16" stroke="currentColor" stroke-width="1.4"/><circle class="topic-pulse" cx="31" cy="22" r="2.5" fill="#2563eb"/></svg>
+          </div>
+          <span class="topic-tile-code">05 · P0–P2</span>
+          <strong>business.<wbr>commerce</strong>
+          <span class="topic-flow-bar"><i></i></span>
+        </a>
+        <a href="#architecture" class="topic-tile" data-reveal data-tilt style="--reveal-delay:350ms">
+          <div class="topic-tile-visual" aria-hidden="true">
+            <svg viewBox="0 0 48 36"><rect x="11" y="9" width="26" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17 6v5 M31 6v5 M11 15h26" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle class="topic-pulse" cx="24" cy="22" r="2.5" fill="#0a99c3"/></svg>
+          </div>
+          <span class="topic-tile-code">06 · P0–P2</span>
+          <strong>business.<wbr>meetings</strong>
+          <span class="topic-flow-bar"><i></i></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 7: INTERACTIVE PLAYGROUND (Single-Desktop-Viewport Bento Fit) -->
+    <section id="playground" class="spa-section playground-section">
+      <div class="intro">
+        <div>
+          <div class="eyebrow">01 / THE PLAYGROUND — YOUR OWN JOURNEY</div>
+          <h2 class="serif-display spa-heading" data-split-reveal>Your turn to leave a signal.</h2>
+          <p>Use the Northline Events phone. Follow every signal in real time as clicks, saves, orders, and bookings flow through the pipeline.</p>
+        </div>
+        <div class="intro-side">
+          <span class="number">REAL INTERACTIONS</span>
+          <p><span data-runtime-status>Connecting…</span><br>Only your clicks appear here.</p>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <section class="app-column" aria-label="Northline demo app">
+          <div class="section-label"><span>01 — THE EXPERIENCE</span><span>CLICK TO EXPLORE ↓</span></div>
+          <div class="phone">
+            <div class="device-top"><b>9:41</b><span class="island"></span><span>▰ ▰</span></div>
+            <div class="phone-brand">northline<span>✳</span></div>
+            <div id="screen" class="screen"></div>
+            <nav id="phone-nav" aria-label="Demo app navigation"></nav>
+            <div class="home-indicator"></div>
+          </div>
+          <p class="phone-caption">Northline Events · fictional Canadian corporate events company</p>
+        </section>
+
+        <section class="data-column" aria-label="Live signal pipeline">
+          <div class="section-label">
+            <span>02 — UNDER THE SURFACE</span>
+            <button id="reset" class="text-button">Reset workspace ↺</button>
+          </div>
+
+          <section class="pipeline panel">
+            <div class="panel-title">
+              <h2>The journey of a signal</h2>
+              <span class="live"><i></i> LIVE</span>
+            </div>
+            <div class="stages">
+              <button data-stage="0"><span>01</span><b>Capture</b><small>App interaction</small></button>
+              <em>→</em>
+              <button data-stage="1"><span>02</span><b>Validate</b><small>Event schema</small></button>
+              <em>→</em>
+              <button data-stage="2"><span>03</span><b>Store</b><small>Durable events</small></button>
+              <em>→</em>
+              <button data-stage="3"><span>04</span><b>Understand</b><small>Interest profile</small></button>
+            </div>
+            <div id="stage-detail" class="stage-detail">Open an event in the phone to send your first signal through the pipeline.</div>
+          </section>
+
+          <div class="playground-bento-row">
+            <div class="playground-left-stack">
+              <section class="panel interests">
+                <div class="panel-title">
+                  <h2>Your interest fingerprint</h2>
+                  <span class="pill">INFERRED</span>
+                </div>
+                <p class="sub">Relative signal strength, not a personality test.</p>
+                <div id="scores"></div>
+                <div id="insight" class="insight"></div>
+              </section>
+
+              <section class="panel metrics">
+                <div class="metrics-inline-grid">
+                  <div class="metric-primary">
+                    <div class="eyebrow">THIS SESSION</div>
+                    <strong id="event-count">0</strong>
+                    <span>events captured</span>
+                  </div>
+                  <div class="metric-row"><b id="views">0</b><span>explored</span></div>
+                  <div class="metric-row"><b id="saves">0</b><span>saved</span></div>
+                </div>
+              </section>
+            </div>
+
+            <section class="panel events">
+              <div class="panel-title">
+                <h2>Live event stream <span id="count-badge" class="pill">0</span></h2>
+                <button id="export" class="text-button">Export JSON ↗</button>
+              </div>
+              <div class="event-head"><span>EVENT / CONTENT</span><span>SIGNAL</span><span>TIME</span></div>
+              <div id="event-list"></div>
+              <details>
+                <summary>How is taste inferred?</summary>
+                <p>First event view +1, active bookmark +4, ticket order +8, merchandise order +6, booked meeting +6, saved brief +2, proposal request +10. Checkout starts, navigation and check-ins contribute zero.</p>
+              </details>
+            </section>
+          </div>
+
+          <div id="error" role="alert"></div>
+        </section>
+      </div>
+
+      <div class="next-page">
+        <div>
+          <span class="eyebrow">FOLLOW THE EVENT</span>
+          <h3 class="serif-display">What happened behind that click?</h3>
+        </div>
+        <a class="tribe-cta tribe-cta-dark" href="#architecture">Inspect architecture</a>
+      </div>
+    </section>
+
+    <!-- SECTION 8: PIPELINE ARCHITECTURE (Direct Live Visual Flow + Full Inspector) -->
+    <section id="architecture" class="spa-section">
+      <div class="page-intro">
+        <div>
+          <div class="eyebrow">02 / INSIDE THE PIPELINE</div>
+          <h2 class="serif-display spa-heading" data-split-reveal>Nothing up our sleeve.<br>Just the path of a click.</h2>
+          <p>Inspect the records, follow the topic, and see how an interaction becomes an insight. These are the actual records in your workspace.</p>
+        </div>
+        <div class="runtime-card">
+          <span class="eyebrow">CURRENT TRANSPORT</span>
+          <strong id="transport-label">Connecting…</strong>
+          <span id="transport-detail">Checking the processing workers</span>
+        </div>
+      </div>
+
+      <!-- Direct Live Visual Pipeline Strip -->
+      <div class="live-pipeline-strip surface" aria-label="Live pipeline inner workings">
+        <div class="strip-head">
+          <span class="eyebrow"><i class="tiny-dot"></i> LIVE INNER WORKINGS</span>
+          <span class="helper">Click any stage to jump into its live database records below</span>
+        </div>
+        <div class="strip-nodes">
+          <button type="button" class="strip-node" data-map-step="capture">
+            <span class="strip-badge">01</span>
+            <strong>Capture &amp; Outbox</strong>
+            <small>Flask + SQLite atomic write</small>
+            <b data-live-metric="captured">0</b>
+          </button>
+          <div class="strip-arrow" aria-hidden="true"><span></span></div>
+          <button type="button" class="strip-node" data-map-step="topics">
+            <span class="strip-badge">02</span>
+            <strong>Kafka Topics</strong>
+            <small>9 lanes · keyed by visitor</small>
+            <b data-live-metric="published">0</b>
+          </button>
+          <div class="strip-arrow" aria-hidden="true"><span></span></div>
+          <button type="button" class="strip-node" data-map-step="layers">
+            <span class="strip-badge">03</span>
+            <strong>Bronze → Silver</strong>
+            <small>Deduplicated &amp; weighted</small>
+            <b data-live-metric="silver">0</b>
+          </button>
+          <div class="strip-arrow" aria-hidden="true"><span></span></div>
+          <button type="button" class="strip-node" data-map-step="profile">
+            <span class="strip-badge">04</span>
+            <strong>Gold Profiles</strong>
+            <small>Explainable interest scores</small>
+            <b data-live-metric="gold">0</b>
+          </button>
+        </div>
+      </div>
+
+      <figure class="surface system-map" aria-labelledby="map-title">
+        <figcaption>
+          <span class="eyebrow">SYSTEM MAP</span>
+          <h3 id="map-title" class="serif-display">From a tap to an insight</h3>
+          <p>Follow the arrows. Select a component to open its details below.</p>
+        </figcaption>
+        <ol class="map-spine">
+          <li>
+            <article class="map-unit">
+              <span class="map-index">01</span>
+              <div class="map-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 18h4"/></svg></div>
+              <div class="map-copy"><button type="button" data-map-step="capture">Northline app ↗</button><p>Clicks, bookings, orders and check-ins</p></div>
+            </article>
+            <div class="map-edge"><span aria-hidden="true">↓</span>JSON interaction → request</div>
+          </li>
+          <li>
+            <article class="map-unit">
+              <span class="map-index">02</span>
+              <div class="map-mark"><img src="/static/flask-mark.svg" width="32" height="32" alt=""></div>
+              <div class="map-copy"><button type="button" data-map-step="capture">Flask API ↗</button><p>Validates JSON and identifies the visitor</p></div>
+            </article>
+            <div class="map-edge"><span aria-hidden="true">↓</span>Validated event → atomic event and outbox write</div>
+          </li>
+          <li>
+            <article class="map-unit">
+              <span class="map-index">03</span>
+              <div class="map-mark"><img src="/static/sqlite-mark.svg" width="32" height="32" alt=""></div>
+              <div class="map-copy"><button type="button" data-map-step="capture">SQLite + outbox ↗</button><p>Writes the event and its delivery record together</p></div>
+            </article>
+            <div class="map-edge"><span aria-hidden="true">↓</span>Publisher → visitor-keyed Kafka message</div>
+          </li>
+          <li>
+            <article class="map-unit">
+              <span class="map-index">04</span>
+              <div class="map-mark"><img src="/static/apachekafka-mark.svg" width="32" height="32" alt=""></div>
+              <div class="map-copy">
+                <button type="button" data-map-step="topics">Apache Kafka ↗</button>
+                <p>The outbox publisher retries pending events until Kafka acknowledges them. Topics route events by action or category, while visitor IDs determine partition keys.</p>
+                <div class="map-transport">
+                  <div><strong>Kafka routing · one broker in the demo</strong><p>Each topic has three partitions. Topics belong to the cluster; in a scaled setup, their partitions can be distributed and replicated across brokers.</p></div>
+                  <div class="map-topics"><span>behavior.conferences</span><span>behavior.navigation</span><span>business.commerce</span><span>business.attendance</span><span>+ 5 topics</span></div>
+                  <details class="map-scale">
+                    <summary>See how partitions spread across brokers at scale</summary>
+                    <p>Illustrative placement for two topics in a three-broker cluster. P0–P2 are partitions. Replica placement is omitted here.</p>
+                    <div class="map-brokers">
+                      <div><strong>Broker 1</strong><span>behavior.conferences · P0</span><span>business.commerce · P2</span></div>
+                      <div><strong>Broker 2</strong><span>behavior.conferences · P1</span><span>business.commerce · P0</span></div>
+                      <div><strong>Broker 3</strong><span>behavior.conferences · P2</span><span>business.commerce · P1</span></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <div class="map-edge"><span aria-hidden="true">↓</span>Topic partitions → Python consumer</div>
+          </li>
+          <li>
+            <article class="map-unit">
+              <span class="map-index">05</span>
+              <div class="map-mark"><img src="/static/python-mark.svg" width="32" height="32" alt=""></div>
+              <div class="map-copy"><button type="button" data-map-step="layers">Python consumer ↗</button><p>Consumes events and deduplicates by event ID. The Kafka offset is committed only after the SQLite write succeeds.</p></div>
+            </article>
+            <div class="map-edge"><span aria-hidden="true">↓</span>Database commit → Kafka offset acknowledgment</div>
+          </li>
+          <li>
+            <article class="map-unit">
+              <span class="map-index">06</span>
+              <div class="map-mark"><img src="/static/sqlite-mark.svg" width="32" height="32" alt=""></div>
+              <div class="map-copy"><button type="button" data-map-step="layers">SQLite storage ↗</button><p>Bronze keeps the raw events and silver adds validated weights</p></div>
+            </article>
+            <div class="map-edge"><span aria-hidden="true">↓</span>Validated event weights → visitor profile</div>
+          </li>
+          <li>
+            <article class="map-unit">
+              <span class="map-index">07</span>
+              <div class="map-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg></div>
+              <div class="map-copy"><button type="button" data-map-step="layers">Profile pipeline ↗</button><p>Gold stores the visitor profile built from those signals</p></div>
+            </article>
+            <div class="map-edge"><span aria-hidden="true">↓</span>Gold profiles and business records → insights</div>
+          </li>
+          <li>
+            <article class="map-unit">
+              <span class="map-index">08</span>
+              <div class="map-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 17v-4m5 4V9m5 8V5"/></svg></div>
+              <div class="map-copy"><button type="button" data-map-step="profile">Insights ↗</button><p>Audience preferences, attendance and demo sales</p></div>
+            </article>
+          </li>
+        </ol>
+        <p class="map-local"><strong>Local mode:</strong> the SQLite outbox feeds the Python materializer directly. Docker Kafka mode follows the full flow.</p>
+      </figure>
+
+      <div class="workspace-toolbar">
+        <div class="source-toggle" role="group" aria-label="Event source">
+          <button data-source="all" class="selected">All signals</button>
+          <button data-source="real">My clicks</button>
+          <button data-source="simulated">Simulated crowd</button>
+        </div>
+        <div>
+          <button id="seed" class="button small">Load sample crowd</button>
+          <a href="#playground" class="quiet-link">Create a real event ↗</a>
+        </div>
+      </div>
+
+      <div class="architecture-layout">
+        <nav class="step-nav" aria-label="Pipeline layers">
+          <button data-step="capture" class="selected"><span>01</span><div><b>Capture &amp; store</b><small>The source of truth</small></div></button>
+          <button data-step="topics"><span>02</span><div><b>Route through Kafka</b><small>A place for each signal</small></div></button>
+          <button data-step="layers"><span>03</span><div><b>Refine the data</b><small>Bronze → silver → gold</small></div></button>
+          <button data-step="profile"><span>04</span><div><b>Build understanding</b><small>Evidence, then inference</small></div></button>
+          <div class="step-note">Same events.<br>More meaning at each step.</div>
+        </nav>
+        <div id="architecture-content" aria-live="polite"></div>
+      </div>
+
+      <section class="production-note">
+        <span class="eyebrow">THE PATH TO MILLIONS</span>
+        <h3 class="serif-display">The pattern scales. This deployment is a demonstrator.</h3>
+        <p>At production scale: partition by visitor, replicate brokers, run consumer groups, use a distributed store and monitor consumer lag. This demo uses one SQLite store and a single broker in Docker. The animation illustrates volume; it is not a benchmark.</p>
+      </section>
+
+      <div class="next-page">
+        <div>
+          <span class="eyebrow">TURN SIGNALS INTO DECISIONS</span>
+          <h3 class="serif-display">What does the audience tell us?</h3>
+        </div>
+        <a class="tribe-cta tribe-cta-dark" href="#insights">Explore the insights</a>
+      </div>
+    </section>
+
+    <!-- SECTION 9: AUDIENCE INSIGHTS -->
+    <section id="insights" class="spa-section">
+      <div class="page-intro">
+        <div>
+          <div class="eyebrow">03 / THE BIGGER PICTURE</div>
+          <h2 class="serif-display spa-heading" data-split-reveal>From a trail of clicks<br>to a clearer picture.</h2>
+          <p>Discover content interests, saved intent, and possible opportunities. Every number here comes from your workspace’s processed events.</p>
+        </div>
+        <button id="seed-insights" class="tribe-cta tribe-cta-dark">Load a sample audience</button>
+      </div>
+
+      <div class="workspace-toolbar">
+        <div class="source-toggle" role="group" aria-label="Audience source">
+          <button data-source="all" class="selected">All signals</button>
+          <button data-source="real">My clicks</button>
+          <button data-source="simulated">Simulated crowd</button>
+        </div>
+        <span id="dataset-note" class="helper">Loading your audience…</span>
+      </div>
+
+      <section id="business-insights" class="surface business-insights"></section>
+      <div id="insight-metrics" class="insight-metrics"></div>
+
+      <div class="insight-grid">
+        <section class="surface">
+          <div class="panel-heading">
+            <div><span class="eyebrow">WHAT CAUGHT THEIR ATTENTION</span><h2 class="serif-display">Interests across the audience</h2></div>
+            <span class="badge">OBSERVED SIGNALS</span>
+          </div>
+          <div id="audience-bars"></div>
+          <p class="helper">People may appear in multiple topics. These are counts, not exclusive segments.</p>
+        </section>
+
+        <section class="surface intent-panel">
+          <div class="eyebrow">FROM CURIOSITY TO INTENT</div>
+          <h2 class="serif-display">A bookmark means<br>“keep this for later.”</h2>
+          <div id="intent-funnel"></div>
+          <p>Saving is a useful signal for follow-up content. It does not prove purchase intent.</p>
+        </section>
+      </div>
+
+      <section class="surface opportunity">
+        <div>
+          <div class="eyebrow">WHAT-IF PLANNING</div>
+          <h2 class="serif-display">What could this attention be worth?</h2>
+          <p>Start with visitors who have an active bookmark. Adjust assumptions to explore a possible campaign outcome.</p>
+          <span class="badge">SCENARIO · NOT A REVENUE FORECAST</span>
+        </div>
+        <div class="scenario-controls">
+          <label for="conversion">Assumed conversion rate <strong id="conversion-label">5%</strong></label>
+          <input id="conversion" type="range" min="0" max="30" step="1" value="5">
+          <label for="order-value">Assumed order value (CAD)</label>
+          <input id="order-value" type="number" min="0" max="1000000" step="100" value="1500">
+          <small>The scenario uses assumptions. Demo orders are reported separately.</small>
+        </div>
+        <div class="scenario-results">
+          <div><span>Eligible visitors</span><b id="eligible">0</b></div>
+          <div><span>Expected orders (scenario)</span><b id="orders">0.0</b></div>
+          <div><span>Potential revenue (scenario)</span><b id="revenue">CA$0</b></div>
+          <small id="formula"></small>
+        </div>
+      </section>
+
+      <section class="surface">
+        <div class="panel-heading">
+          <div><span class="eyebrow">A PROFILE WITH RECEIPTS</span><h2 class="serif-display">The people behind the pattern</h2></div>
+          <span class="helper">Anonymous aliases · no personal details collected</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Visitor</th><th>Source</th><th>Strongest signal</th><th>Events viewed</th><th>Active saves</th><th>Evidence</th></tr></thead>
+            <tbody id="profile-table"></tbody>
+          </table>
+        </div>
+        <div id="profile-detail"></div>
+      </section>
+
+      <div class="next-page">
+        <div>
+          <span class="eyebrow">CHANGE THE STORY</span>
+          <h3 class="serif-display">A different click creates a different picture.</h3>
+        </div>
+        <a class="tribe-cta tribe-cta-dark" href="#playground">Back to the playground</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Full-bleed Dark #06141B Footer with Bottom Ambient Canvas -->
+  <footer class="tribe-footer" role="contentinfo">
+    <canvas id="footer-canvas" class="footer-canvas" aria-hidden="true"></canvas>
+    <div class="tribe-container footer-inner">
+      <div class="footer-left">
+        <div class="footer-sticky">
+          <svg viewBox="0 0 42 32" width="40" height="30" class="footer-mark" aria-hidden="true">
+            <path d="M6 4.5v22" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"></path>
+            <path d="M6 16.8a5.8 5.8 0 1 1 0 3.2" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M21 25.5L35.5 6.5" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round"></path>
+            <path d="M28.2 6.5h7.3v7.3" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <p class="serif-display footer-tagline">Small signals.<br>A bigger picture.</p>
+          <div class="footer-cta-row">
+            <a href="#playground" class="tribe-cta tribe-cta-light">Step into the playground</a>
+            <a href="#architecture" class="tribe-cta tribe-cta-outline-light">Inspect pipeline</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-right">
+        <div class="footer-assurance">
+          <p class="assurance-copy">
+            <span id="runtime-status">Connecting to pipeline…</span>. Anonymous cookie-isolated demo workspaces. No names, emails, or personal tracking collected.
+          </p>
+          <div class="footer-seals">
+            <svg class="seal-spin-slow" viewBox="0 0 100 100" width="96" height="96" aria-label="Transactional Outbox">
+              <circle class="seal-ring" cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <circle cx="50" cy="50" r="34" fill="none" stroke="currentColor" stroke-width="1"/>
+              <text x="50" y="47" text-anchor="middle" fill="currentColor" font-size="9" font-family="IBM Plex Mono, monospace" letter-spacing="1.2">SQLITE</text>
+              <text x="50" y="60" text-anchor="middle" fill="currentColor" font-size="8" font-family="IBM Plex Mono, monospace">OUTBOX</text>
+            </svg>
+            <svg class="seal-spin-rev" viewBox="0 0 100 100" width="96" height="96" aria-label="Medallion Architecture">
+              <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <circle class="seal-ring" cx="50" cy="50" r="34" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
+              <text x="50" y="47" text-anchor="middle" fill="currentColor" font-size="9" font-family="IBM Plex Mono, monospace" letter-spacing="1">BRONZE</text>
+              <text x="50" y="60" text-anchor="middle" fill="currentColor" font-size="8" font-family="IBM Plex Mono, monospace">SILVER·GOLD</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="footer-cols">
+          <div>
+            <h4>Sections</h4>
+            <ul>
+              <li><a href="#home">Overview</a></li>
+              <li><a href="#playground">Playground</a></li>
+              <li><a href="#architecture">Architecture</a></li>
+              <li><a href="#insights">Insights</a></li>
+              <li><a href="/api/export">Export JSON</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Northline Cities</h4>
+            <ul>
+              <li>Toronto</li>
+              <li>Vancouver</li>
+              <li>Montréal</li>
+              <li>Ottawa</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-shortcuts">
+          <p class="eyebrow-caption footer-shortcut-label">INSPECT ENDPOINTS</p>
+          <div class="shortcut-squares">
+            <a href="#playground" title="Interactive Phone Playground"><span>01</span></a>
+            <a href="#architecture" title="Kafka &amp; Outbox Architecture"><span>02</span></a>
+            <a href="#insights" title="Cohort &amp; Revenue Insights"><span>03</span></a>
+            <a href="/api/health" title="Pipeline Health JSON"><span>API</span></a>
+            <a href="/api/catalog" title="Northline Event Catalog"><span>CAT</span></a>
+          </div>
+        </div>
+
+        <div class="footer-legal">
+          <div>© 2026 BEHAVIOR LAB · ANONYMOUS DEMO · YOUR WORKSPACE ONLY</div>
+          <div>
+            <a href="https://github.com/adityamalviya04692/Project-BehaviorLab" target="_blank" rel="noopener noreferrer">GITHUB</a>
+            <span>·</span>
+            <a href="#architecture">ARCHITECTURE</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/static/landing.js?v=20261215m"></script>
+</body>
+</html>

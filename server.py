@@ -39,7 +39,7 @@ def create_app():
         response.headers['X-Content-Type-Options'] = 'nosniff'
         response.headers['Referrer-Policy'] = 'same-origin'
         response.headers['Content-Security-Policy'] = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'"
-        if request.path.startswith('/api/'):
+        if request.path.startswith('/api/') or request.path.startswith('/static/'):
             response.headers['Cache-Control'] = 'no-store'
         return response
 
@@ -57,10 +57,9 @@ def create_app():
 
     @app.get('/<page>')
     def page(page):
-        names = {'playground': 'playground.html', 'architecture': 'architecture.html', 'insights': 'insights.html'}
-        if page not in names:
+        if page not in {'playground', 'architecture', 'insights'}:
             return jsonify(error='Page not found.'), 404
-        return send_from_directory(app.static_folder, names[page])
+        return send_from_directory(app.static_folder, 'landing.html')
 
     @app.get('/api/health')
     def health():

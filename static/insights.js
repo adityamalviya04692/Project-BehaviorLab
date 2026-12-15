@@ -27,6 +27,6 @@ function render(){
  scenario();if(selected && data.users.some(u=>u.user_id===selected))profileDetail(selected);else $('#profile-detail').innerHTML='';
 }
 async function refresh(){try{const requestedSource=source;const result=await api('/api/overview?source='+requestedSource);if(requestedSource!==source)return;const sig=JSON.stringify([source,result.totals,result.users,result.business]);data=result;if(sig!==signature){signature=sig;render()}}catch(e){toast(e.message)}}
-sourceControl(value=>{source=value;signature='';refresh()});$('#seed').onclick=async()=>{try{await loadSample($('#seed'));refresh()}catch{}};
+sourceControl(value=>{source=value;signature='';refresh()});const insightsSeed=$('#seed-insights')||$('#seed');if(insightsSeed)insightsSeed.onclick=async()=>{try{await loadSample(insightsSeed);refresh()}catch{}};window.addEventListener('behaviorlab:updated',()=>{signature='';refresh()});
 $('#conversion').addEventListener('input',scenario);$('#order-value').addEventListener('input',scenario);$('#profile-table').onclick=e=>{const b=e.target.closest('[data-profile]');if(b)profileDetail(b.dataset.profile)};
 await refresh();setInterval(()=>{if(!document.hidden)refresh()},2500);
